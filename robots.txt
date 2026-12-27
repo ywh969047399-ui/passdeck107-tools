@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ywh969047399-ui.github.io/passdeck107-tools/sitemap.xml

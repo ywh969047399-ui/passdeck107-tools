@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free FAA Part 107 METAR Decoder &amp; Practice Test | PassDeck 107</title>
+  <meta name="description" content="Free instant FAA Part 107 METAR weather decoder and 10-question Remote Pilot practice test. Check 14 CFR 107.51 visibility and cloud clearance minimums in seconds." />
+  <meta name="keywords" content="FAA Part 107 METAR decoder, Part 107 practice test, free drone exam quiz, 14 CFR 107.51 weather minimums, remote pilot study tool, PassDeck 107" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="canonical" href="https://ywh969047399-ui.github.io/passdeck107-tools/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free FAA Part 107 METAR Decoder &amp; Practice Quiz — PassDeck 107" />
+  <meta property="og:description" content="Decode any aviation METAR for Part 107 legal minimums and take a free 10-question FAA drone exam quiz with plain-English CFR explanations." />
+  <meta property="og:url" content="https://ywh969047399-ui.github.io/passdeck107-tools/" />
+  <meta property="og:image" content="https://ywh969047399-ui.github.io/passdeck107-tools/icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PassDeck 107 Free METAR Decoder & Practice Quiz",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web, iOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free FAA Part 107 METAR decoder and 10-question Remote Pilot practice exam with plain-English 14 CFR explanations."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the FAA Part 107 weather minimums?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under 14 CFR 107.51, remote pilots need at least 3 statute miles of visibility from the control station and must stay at least 500 feet below clouds and 2,000 feet horizontally from clouds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What ceiling height counts as a ceiling in a METAR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only Broken (BKN), Overcast (OVC), or Vertical Visibility (VV) layers count as a ceiling. Few (FEW) and Scattered (SCT) clouds do not constitute a ceiling, though Part 107 pilots must still maintain 500 ft vertical and 2,000 ft horizontal cloud clearance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What score is required to pass the FAA Part 107 exam?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You must score at least 70% (42 correct out of 60 scored multiple-choice questions) within the 2-hour PSI exam limit."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="PassDeck 107 Home">
+        <img src="icon.png" alt="PassDeck 107 icon" class="brand-icon" width="34" height="34" />
+        <div>
+          <span class="brand-name">PassDeck 107</span>
+          <span class="brand-tag">FAA Part 107 Toolkit</span>
+        </div>
+      </a>
+      <a id="topCta" class="btn btn-primary btn-sm" href="#app-download">Get iOS App</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">FREE STUDY TOOLS &middot; 2026/2027 FAA PART 107 ACS</div>
+      <h1>Decode Any METAR.<br /><span>Practice Part 107 Free.</span></h1>
+      <p class="hero-sub">
+        Check 14 CFR &sect; 107.51 visibility &amp; cloud clearance minimums instantly, or test yourself with 10 exam-style Remote Pilot questions.
+      </p>
+
+      <div class="segmented" role="tablist" aria-label="Study tool selector">
+        <button id="tabMetar" class="seg-btn active" role="tab" aria-selected="true" aria-controls="panelMetar">
+          METAR Decoder
+        </button>
+        <button id="tabQuiz" class="seg-btn" role="tab" aria-selected="false" aria-controls="panelQuiz">
+          10-Q Practice Quiz
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 1: METAR DECODER -->
+    <section id="panelMetar" class="panel" role="tabpanel" aria-labelledby="tabMetar">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">AVIONICS METAR TERMINAL</span>
+          <span id="metarBadge" class="pill pill-green">VFR</span>
+        </div>
+
+        <label for="metarInput" class="sr-only">Enter a raw METAR string</label>
+        <textarea id="metarInput" class="terminal" rows="2" spellcheck="false" autocomplete="off">KLAX 151653Z 25012G18KT 10SM FEW025 SCT045 18/11 A2992 RMK AO2</textarea>
+
+        <div class="preset-row" aria-label="Sample METAR presets">
+          <button class="chip active" data-metar="KLAX 151653Z 25012G18KT 10SM FEW025 SCT045 18/11 A2992 RMK AO2">KLAX (Clear VFR)</button>
+          <button class="chip" data-metar="KSEA 151753Z 19008KT 2SM BR OVC006 11/10 A2984 RMK AO2">KSEA (Low Ceiling IFR)</button>
+          <button class="chip" data-metar="KORD 151851Z 31016G24KT 5SM -RA BKN009 OVC018 07/05 A2978">KORD (Low Ceiling / Gusts)</button>
+          <button class="chip" data-metar="KDEN 151953Z 00000KT 10SM /// 21/04 A3012 RMK AO2">KDEN (Missing Sky ///)</button>
+        </div>
+      </div>
+
+      <div class="card verdict-card">
+        <div class="verdict-head">
+          <div>
+            <h2 id="stationTitle">KLAX</h2>
+            <p class="muted">Part 107 Weather Minimums Assessment (14 CFR &sect; 107.51)</p>
+          </div>
+          <span id="verdictPill" class="pill pill-green">Meets Basic Minimums</span>
+        </div>
+        <div id="verdictBanner" class="notice notice-ok"></div>
+        <div id="decodedGrid" class="decoded-grid"></div>
+        <p class="disclaimer">For FAA Part 107 study practice only — always verify official aviation weather and local conditions at the control station before flight.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 10-QUESTION PRACTICE QUIZ -->
+    <section id="panelQuiz" class="panel hidden" role="tabpanel" aria-labelledby="tabQuiz">
+      <div id="quizCard" class="card">
+        <div class="quiz-meta">
+          <span id="quizCounter" class="muted-strong">Question 1 of 10</span>
+          <span id="quizDomain" class="pill pill-blue">Regulations</span>
+        </div>
+        <div class="progress-track"><div id="quizProgress" class="progress-fill" style="width: 10%"></div></div>
+
+        <h2 id="quizPrompt" class="quiz-prompt"></h2>
+        <div id="quizOptions" class="options"></div>
+
+        <div id="quizExplain" class="explain hidden">
+          <div class="explain-head">
+            <span id="explainStatus" class="pill pill-green">Correct</span>
+            <span id="explainRef" class="ref-tag"></span>
+          </div>
+          <p id="explainBody"></p>
+          <p id="explainTip" class="exam-tip"></p>
+        </div>
+
+        <div class="quiz-footer">
+          <button id="quizRestart" class="btn btn-ghost">Restart</button>
+          <button id="quizNext" class="btn btn-primary" disabled>Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div id="quizSummary" class="card summary hidden">
+        <div class="eyebrow">PRACTICE SCORE REPORT</div>
+        <h2 id="summaryHeadline">8 / 10 (80%)</h2>
+        <p id="summarySub" class="hero-sub"></p>
+        <div class="summary-actions">
+          <button id="summaryRetry" class="btn btn-ghost">Retake 10-Q Quiz</button>
+          <a id="summaryCta" class="btn btn-primary" href="#app-download">Unlock All 845 Questions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERSION BANNER -->
+    <section id="app-download" class="cta-banner">
+      <div class="cta-left">
+        <div class="cta-brand-row">
+          <img src="icon.png" alt="PassDeck 107" width="44" height="44" class="cta-icon" />
+          <div>
+            <div class="cta-kicker">PASSDECK 107 FOR IPHONE</div>
+            <h2>Ready to pass on your first try?</h2>
+          </div>
+        </div>
+        <p>
+          Get all <strong>845 exam-aligned questions</strong>, <strong>10 official FAA sectional charts</strong> with pinpoint answer highlights, 60-question timed PSI mock exams, offline METAR tools, and a context-aware <strong>AI Study Tutor</strong>.
+        </p>
+        <ul class="cta-bullets">
+          <li>845 Part 107 questions across all 5 FAA domains</li>
+          <li>63 real FAA sectional chart drills with auto-focus pins</li>
+          <li>Works 100% offline &middot; Try Pro free for 3 days</li>
+        </ul>
+      </div>
+      <div class="cta-right">
+        <a id="mainAppCta" class="btn btn-white btn-lg" href="https://ywh969047399-ui.github.io/skypass107-legal/support.html" target="_blank" rel="noopener">
+          Get PassDeck 107 on iOS &rarr;
+        </a>
+        <span id="ctaSubNote" class="cta-note">iOS App &middot; Launching on the App Store</span>
+      </div>
+    </section>
+
+    <!-- SEO REFERENCE / FAQ -->
+    <section class="faq-section">
+      <h2>FAA Part 107 Weather Quick Reference</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Visibility Minimum</h3>
+          <p><strong>3 statute miles (3 SM)</strong> minimum visibility observed from the control station (14 CFR &sect; 107.51).</p>
+        </div>
+        <div class="faq-card">
+          <h3>Cloud Clearance</h3>
+          <p>At least <strong>500 feet below</strong> clouds and <strong>2,000 feet horizontally</strong> from clouds. A 900 ft cloud base caps legal flight at 400 ft AGL.</p>
+        </div>
+        <div class="faq-card">
+          <h3>What Counts as a Ceiling?</h3>
+          <p>Only <strong>BKN</strong> (Broken), <strong>OVC</strong> (Overcast), or <strong>VV</strong> (Vertical Visibility) count as ceilings. FEW and SCT are not ceilings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PassDeck 107. Independent study aid; not affiliated with the FAA.</span>
+      <div class="footer-links">
+        <a href="https://ywh969047399-ui.github.io/skypass107-legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://ywh969047399-ui.github.io/skypass107-legal/support.html" target="_blank" rel="noopener">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

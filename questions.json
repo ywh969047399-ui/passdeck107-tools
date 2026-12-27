@@ -1,0 +1,152 @@
+[
+  {
+    "id": "REG-001",
+    "domain": "Regulations",
+    "prompt": "What is the maximum allowable total takeoff weight for a small unmanned aircraft operating under 14 CFR Part 107?",
+    "options": [
+      "55 pounds or less, excluding batteries and camera payloads.",
+      "Less than 55 pounds, including everything on board or attached to the aircraft.",
+      "Up to 55 pounds, including the aircraft and ground control station."
+    ],
+    "correctIndex": 1,
+    "plainEnglishExplanation": "Part 107 applies to small unmanned aircraft weighing strictly less than 55 pounds on takeoff, including batteries, fuel, cameras, and any attached payload. An aircraft weighing exactly 55.0 pounds does not qualify under Part 107.",
+    "faaReference": "14 CFR § 107.3",
+    "examTip": "Watch for 'less than 55 lbs' vs '55 lbs or less'—55.0 lbs is too heavy for Part 107.",
+    "isFreeSample": true
+  },
+  {
+    "id": "REG-002",
+    "domain": "Regulations",
+    "prompt": "A real estate agent asks you to take aerial photos of a listed property for free to help build your portfolio. Under which rules must this flight be conducted?",
+    "options": [
+      "14 CFR Part 107, because the flight is in furtherance of a business even without monetary payment.",
+      "49 USC § 44809 recreational rules, because no money is exchanged.",
+      "Neither set of rules, provided the flight stays below 100 feet AGL over private property."
+    ],
+    "correctIndex": 0,
+    "plainEnglishExplanation": "The FAA determines commercial vs. recreational status by the intent of the flight, not whether you are paid. Taking photos to promote a real estate listing or build a commercial portfolio requires a Part 107 Remote Pilot Certificate.",
+    "faaReference": "14 CFR § 107.1 / 49 USC § 44809",
+    "examTip": "Compensation is not required to trigger Part 107—any non-recreational or business-related intent requires Part 107.",
+    "isFreeSample": true
+  },
+  {
+    "id": "AIR-015",
+    "domain": "Airspace",
+    "prompt": "Which airspace class is NOT depicted on VFR Sectional Charts because it requires an IFR flight plan and begins at 18,000 feet MSL?",
+    "options": [
+      "Class A airspace.",
+      "Class E airspace.",
+      "Class B airspace."
+    ],
+    "correctIndex": 0,
+    "plainEnglishExplanation": "Class A airspace extends from 18,000 feet MSL up to and including FL600 over the 48 contiguous states and Alaska. Because VFR flight is not permitted in Class A, it is not charted on VFR Sectionals.",
+    "faaReference": "AIM 3-2-2",
+    "examTip": "Class A = 18,000 ft MSL to FL600 (60,000 ft), IFR only, never drawn on VFR charts.",
+    "isFreeSample": false
+  },
+  {
+    "id": "AIR-016",
+    "domain": "Airspace",
+    "prompt": "What is the typical vertical ceiling of Class B airspace?",
+    "options": [
+      "18,000 feet MSL.",
+      "10,000 feet MSL.",
+      "4,000 feet AGL."
+    ],
+    "correctIndex": 1,
+    "plainEnglishExplanation": "Class B airspace is individually tailored around the busiest terminal areas, typically extending from the surface up to 10,000 feet MSL in an inverted wedding cake shape.",
+    "faaReference": "AIM 3-2-3",
+    "examTip": "Typical ceilings: Class B = 10,000 ft MSL, Class C = 4,000 ft AGL, Class D = 2,500 ft AGL.",
+    "isFreeSample": false
+  },
+  {
+    "id": "WTH-001",
+    "domain": "Weather",
+    "prompt": "What is the minimum flight visibility required for small UAS operations under 14 CFR Part 107?",
+    "options": [
+      "1 statute mile as reported by the nearest airport METAR.",
+      "5 statute miles as observed from the aircraft's onboard camera.",
+      "3 statute miles as observed from the location of the control station."
+    ],
+    "correctIndex": 2,
+    "plainEnglishExplanation": "Under 14 CFR § 107.51(c), minimum flight visibility must be at least 3 statute miles as observed from the location of the control station.",
+    "faaReference": "14 CFR § 107.51(c)",
+    "examTip": "Visibility is measured in statute miles (not nautical miles) from the control station, not the drone.",
+    "isFreeSample": true
+  },
+  {
+    "id": "WTH-002",
+    "domain": "Weather",
+    "prompt": "What are the minimum cloud clearance requirements for operating a small UAS under Part 107?",
+    "options": [
+      "1,000 feet below the cloud and 2,000 feet horizontally from the cloud.",
+      "500 feet below the cloud and 2,000 feet horizontally from the cloud.",
+      "500 feet below the cloud and 1,000 feet horizontally from the cloud."
+    ],
+    "correctIndex": 1,
+    "plainEnglishExplanation": "14 CFR § 107.51(d) requires a small UAS to remain at least 500 feet below and 2,000 feet horizontally from all clouds.",
+    "faaReference": "14 CFR § 107.51(d)",
+    "examTip": "Memorize '3-5-2': 3 SM visibility, 500 ft below clouds, 2,000 ft horizontally from clouds.",
+    "isFreeSample": true
+  },
+  {
+    "id": "LOD-001",
+    "domain": "Loading & Performance",
+    "prompt": "Which combination of atmospheric conditions produces the highest density altitude and the poorest sUAS flight performance?",
+    "options": [
+      "High elevation, low temperature, low humidity, and high barometric pressure.",
+      "Low elevation, low temperature, low humidity, and high barometric pressure.",
+      "High elevation, high temperature, high humidity, and low barometric pressure."
+    ],
+    "correctIndex": 2,
+    "plainEnglishExplanation": "Warm, humid, low-pressure air at high elevation is less dense, causing the aircraft to perform as if it were operating at a much higher altitude. Less dense air reduces lift, propeller thrust, and climb performance.",
+    "faaReference": "PHAK Chapter 11",
+    "examTip": "Memorize 'High, Hot, Humid' plus low pressure = High Density Altitude = poor performance.",
+    "isFreeSample": true
+  },
+  {
+    "id": "LOD-002",
+    "domain": "Loading & Performance",
+    "prompt": "How does operating a multirotor sUAS on a hot, humid afternoon at a high-elevation site affect battery endurance?",
+    "options": [
+      "Battery endurance increases because thinner air produces less aerodynamic drag on the rotors.",
+      "Battery endurance remains unchanged because electric motors are unaffected by air density.",
+      "Battery endurance decreases because the motors must spin faster to generate the same lift in thinner air."
+    ],
+    "correctIndex": 2,
+    "plainEnglishExplanation": "In high density altitude conditions, air is less dense, so propellers must spin at higher RPMs to produce enough thrust to hover and climb. Higher RPM draws more electrical current, draining the battery faster.",
+    "faaReference": "PHAK Chapter 11",
+    "examTip": "Electric motors do not lose combustion power like piston engines, but propellers still need air molecules to generate lift.",
+    "isFreeSample": true
+  },
+  {
+    "id": "OPS-001",
+    "domain": "Operations",
+    "prompt": "Who holds final authority and direct responsibility for the safe operation of a small unmanned aircraft system (sUAS) under 14 CFR Part 107?",
+    "options": [
+      "The aircraft owner or commercial operator who hired the crew.",
+      "The person manipulating the flight controls, regardless of certification.",
+      "The Remote Pilot in Command (RPIC)."
+    ],
+    "correctIndex": 2,
+    "plainEnglishExplanation": "Under 14 CFR § 107.19, the designated Remote Pilot in Command is directly responsible for and is the final authority as to the operation of the sUAS.",
+    "faaReference": "14 CFR § 107.19",
+    "examTip": "Even when someone else holds the transmitter, legal authority and responsibility always stay with the RPIC.",
+    "isFreeSample": true
+  },
+  {
+    "id": "OPS-002",
+    "domain": "Operations",
+    "prompt": "When must a Remote Pilot in Command (RPIC) be designated for a Part 107 operation?",
+    "options": [
+      "Before or during the flight of the small unmanned aircraft.",
+      "Only when operating inside controlled airspace or near an airport.",
+      "At least 24 hours prior to the scheduled launch time."
+    ],
+    "correctIndex": 0,
+    "plainEnglishExplanation": "14 CFR § 107.19(a) requires that a Remote Pilot in Command be designated before or during the flight of the small unmanned aircraft.",
+    "faaReference": "14 CFR § 107.19",
+    "examTip": "Remember the exact wording: 'before or during the flight' — RPIC designation can be transferred in flight if both hold valid certificates.",
+    "isFreeSample": true
+  }
+]
